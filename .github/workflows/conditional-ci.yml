@@ -1,0 +1,25 @@
+name: Conditional CI Pipeline
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Build Application
+      run: echo "Building project components..."
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    if: startsWith(github.ref, 'refs/heads/feature/') && success()
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Run Tests
+      run: echo "Executing test suites on feature branch..."
